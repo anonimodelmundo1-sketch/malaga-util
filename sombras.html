@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de las sombras de Málaga</title>
+<meta name="description" content="Qué calles de Málaga tienen sombra a cada hora de cualquier día, y el camino con más sombra entre dos sitios. Gratis y no oficial.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141a33);--ink:light-dark(#17204a,#f3f1e4);--soft:light-dark(#515a80,#b5bbd8);--line:light-dark(#d5d9ea,#3a4370);--sun:#ffd23f;--sh:light-dark(#2f4698,#93a9f5);--dark:light-dark(#17204a,#0d1229)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;overflow:hidden}
+h1,h2,p{margin:0}button,input{font:inherit;font-size:16px;min-height:44px;border-radius:8px}button{cursor:pointer}:focus-visible{outline:3px solid var(--sh);outline-offset:2px}[hidden]{display:none!important}a{color:var(--sh)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sun);color:#17204a;padding:10px max(16px,3vw);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}h1{font-size:clamp(21px,3.4vw,32px);line-height:1.08}
+header button{border:0;background:#17204a;color:#fff;padding:0 16px;font-weight:600}
+form{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:8px}form label{display:grid;font-size:14px;font-weight:600;gap:2px}form input{width:100%;border:1px solid #17204a;background:#fff;color:#17204a;padding:0 10px}form button{align-self:end}
+@media(min-width:900px){header{grid-template-columns:auto minmax(0,1fr) auto}h1{max-width:11.5ch}#info{order:3}form{grid-column:auto}}
+</style>
+<header><h1>Mapa de las sombras de Málaga</h1><button id="info" type="button">Ayuda</button>
+<form id="f"><label>Desde<input id="de" list="cl" autocomplete="off" placeholder="Calle o toca el mapa"></label><label>Hasta<input id="a" list="cl" autocomplete="off" placeholder="Calle o toca el mapa"></label><button id="lim" type="button">Borrar</button></form></header>
+<datalist id="cl"></datalist>
+<style>
+main{position:relative;overflow:hidden;background:#fbe9b4}#m{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#z{position:absolute;right:12px;top:12px;display:grid;gap:6px}#z button{width:44px;border:0;background:var(--dark);color:#fff;font-size:24px;line-height:1}
+#ley{position:absolute;left:12px;top:12px;display:flex;gap:12px;background:var(--bg);border-radius:8px;padding:6px 12px;font-size:14px}#ley span{display:flex;align-items:center;gap:6px}#ley i{width:14px;height:14px;border-radius:3px}
+#av{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:var(--dark);color:#fff;border-radius:10px;padding:14px 20px;text-align:center;max-width:88%}
+#cr{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.86);color:#17204a;font-size:13px;padding:1px 8px}#cr a{color:#17204a}
+</style>
+<main><canvas id="m" tabindex="0" role="application" aria-label="Mapa de sombras. Arrastra para moverte, usa las flechas o los botones, y toca para marcar salida y llegada."></canvas>
+<div id="ley"><span><i style="background:#ffe08a"></i>Sol</span><span><i style="background:#6c7fc0"></i>Sombra</span><span><i style="background:#cbb9a4"></i>Edificio</span></div>
+<div id="z"><button type="button" id="mas" aria-label="Acercar">+</button><button type="button" id="men" aria-label="Alejar">−</button></div>
+<p id="av" role="status">Cargando el mapa…</p><p id="cr">© Colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Catastro</p></main>
+<style>
+footer{padding:10px max(16px,3vw) 14px;display:grid;gap:8px 32px;max-height:52dvh;overflow:auto}
+#t{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}#hh{font-size:34px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;min-width:2.8em}input[type=range]{width:100%;accent-color:var(--sh);min-height:36px}
+#d{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#d input{border:1px solid var(--soft);background:var(--bg);color:var(--ink);padding:0 10px}#d button{border:1px solid var(--soft);background:none;color:var(--ink);padding:0 12px}#d p{font-size:14px;color:var(--soft)}
+#r{display:grid;grid-template-columns:1fr 1fr;gap:10px}.c{border-radius:10px;padding:10px 14px;background:var(--dark);color:#fff}.c.s{background:var(--sun);color:#17204a}.c b{display:block;font-size:24px;line-height:1.1}.c p{font-size:15px}
+#hs{grid-column:1/-1}#hs>p{font-size:14px;color:var(--soft)}#hb{display:flex;gap:3px;height:64px;margin-top:4px}#hb button{flex:1;border:0;padding:0 0 20px;min-height:0;background:none;position:relative;color:var(--ink);font-size:13px}#hb s{display:block;height:100%;background:var(--sun);border-radius:4px;overflow:hidden}#hb i{display:block;height:0;background:#6c7fc0}#hb span{position:absolute;inset:auto 0 0 0;border-radius:4px}#hb .on span{background:var(--dark);color:#fff;font-weight:700}
+@media(min-width:900px){footer{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}}
+@media(max-width:560px){#sol,#hs>p{display:none}footer{gap:8px;padding-top:6px}#hh{font-size:28px}#d input{flex:1.3}#d button{flex:1;padding:0 6px;white-space:nowrap}.c{padding:8px 12px}.c b{font-size:20px}.c p{font-size:14px;line-height:1.3}#hb{height:52px}header{padding-block:8px}h1{font-size:19px}}
+dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);max-width:620px;padding:24px;max-height:86dvh;overflow:auto}dialog::backdrop{background:rgba(10,15,40,.6)}dialog h2{font-size:24px;margin-bottom:10px}dialog p+p{margin-top:10px}dialog button{margin-top:16px;border:0;background:var(--dark);color:#fff;padding:0 20px;font-weight:600}
+</style>
+<footer><div><div id="t"><output id="hh" for="h"></output><input id="h" type="range" min="360" max="1320" step="10" aria-label="Hora"></div>
+<div id="d"><input id="dia" type="date" aria-label="Día"><button type="button" id="ya">Ahora</button><button type="button" id="ver">15 de julio</button><p id="sol"></p></div></div>
+<div id="r" aria-live="polite"></div></footer>
+<dialog id="g"><h2>Cómo se calcula</h2>
+<p>La página sabe dónde está el sol en Málaga cada día y a cada hora, y proyecta la sombra de los edificios y los árboles sobre las calles.</p>
+<p>La altura de cada edificio sale de sus plantas en el Catastro, a 3,2 metros por planta. Las calles y unos 42.000 árboles salen de OpenStreetMap. A cada árbol le pongo 6 metros de alto y 5 de copa, porque no hay medidas.</p>
+<p>El camino con más sombra acepta dar algo de rodeo para evitar el sol. En las calles anchas supone que vas por la acera con más sombra. El tiempo es a 4,8 km/h.</p>
+<h2 style="margin-top:18px">Dónde puede fallar</h2>
+<p>No cuenta toldos, soportales sin marcar, nubes, cuestas ni la sombra de los montes. Faltan árboles, y en invierno muchos no tienen hojas. Cada cuadro del mapa mide 2,5 metros, así que en calles muy estrechas puede equivocarse.</p>
+<p>Comprueba siempre los pasos de peatones y las obras. Con mucho calor, lleva agua: tener sombra no quita el riesgo.</p>
+<p>El Ayuntamiento tiene además un <a href="https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/177601/COMUNICADO.pdf" target="_blank" rel="noopener">mapa de zonas de confort climático y calles con árboles</a>.</p>
+<p style="font-size:14px;color:var(--soft)">Edificios: Dirección General del Catastro. Calles, árboles y parques: © colaboradores de OpenStreetMap, licencia ODbL. Datos descargados el 22 de diciembre de 2026. Página no oficial.</p>
+<button type="button" id="ok">Cerrar</button></dialog>
+<script src="alturas.js"></script><script src="calles.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),GW=5560,GH=3600,RS=2.5,PISO=3.2,ARB=6,LAT=36.72,LON=-4.42;
+const inf=async s=>{const b=Uint8Array.from(atob(s),c=>c.charCodeAt(0));return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())};
+const E=n=>n.toLocaleString('es-ES');
+let H,T,ways=[],pol=[],names,X,Y,nn=0,eh,en,et,el,ek,es,ex,comp,main0,vias=new Map();
+let vx=7560,vy=4560,z=.5,cw=0,ch=0,dp=1,sm=null,pend=0,min=1020,dia='',P=[null,null],rt=null,mips={};
+const cv=$('m'),cx=cv.getContext('2d');
+
+/* Sol: devuelve altura y azimut en radianes para una hora local de Málaga */
+const desf=(f,m)=>{const u=Date.UTC(+f.slice(0,4),f.slice(5,7)-1,+f.slice(8,10),0,m);const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(u-36e5)),g=t=>+p.find(a=>a.type==t).value;const l=(g('hour')%24)*60+g('minute');return((l-m)%1440+1440)%1440==0?1:2};
+function pos(f,m){const u=Date.UTC(+f.slice(0,4),f.slice(5,7)-1,+f.slice(8,10),0,m)-desf(f,m)*36e5,r=Math.PI/180,n=u/864e5+2440587.5-2451545,L=280.46+.9856474*n,g=(357.528+.9856003*n)*r,l=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=(23.439-4e-7*n)*r,ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),d=Math.asin(Math.sin(e)*Math.sin(l)),h=(18.697374558+24.06570982441908*n)*15*r+LON*r-ra,F=LAT*r;
+const alt=Math.asin(Math.sin(F)*Math.sin(d)+Math.cos(F)*Math.cos(d)*Math.cos(h)),az=Math.atan2(-Math.sin(h),Math.tan(d)*Math.cos(F)-Math.sin(F)*Math.cos(h));return{alt,az:(az+2*Math.PI)%(2*Math.PI)}}
+
+/* Alturas en decímetros-ish (metros) por celda; versiones reducidas para verlo de lejos */
+function mip(k){if(mips[k])return mips[k];const w=Math.ceil(GW/k),h=Math.ceil(GH/k),B=new Uint8Array(w*h),A=new Uint8Array(w*h);const o=k>>1;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=Math.min(GH-1,y*k+o)*GW+Math.min(GW-1,x*k+o);B[y*w+x]=H[i];A[y*w+x]=T[i]}return mips[k]={w,h,B,A}}
+
+/* Sombra en una ventana de celdas. 0 sol, 1 sombra, 2 edificio, 3 árbol */
+function sombra(x0,y0,x1,y1,k,s){const M=mip(k);x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(M.w,x1);y1=Math.min(M.h,y1);if(x1<=x0||y1<=y0)return null;
+const c=RS*k,tg=Math.tan(Math.max(s.alt,.02)),mg=Math.ceil(Math.min(103/tg,600)/c)+1,dx=Math.sin(s.az),dy=-Math.cos(s.az),hor=Math.abs(dx)>=Math.abs(dy);
+const ax=Math.max(0,x0-(dx<0?mg:0)),bx=Math.min(M.w,x1+(dx>0?mg:0)),ay=Math.max(0,y0-(dy<0?mg:0)),by=Math.min(M.h,y1+(dy>0?mg:0));
+const w=x1-x0,h=y1-y0,out=new Uint8Array(w*h),mj=hor?[ax,bx,dx>0]:[ay,by,dy>0],a0=hor?ay:ax,a1=hor?by:bx,n=a1-a0,off=hor?dy/Math.abs(dx):dx/Math.abs(dy),caida=Math.sqrt(1+off*off)*c*tg;
+let pr=new Float32Array(n+2),cu=new Float32Array(n+2);const oi=Math.floor(off),of=off-oi;
+for(let q=0;q<mj[1]-mj[0];q++){const u=mj[2]?mj[1]-1-q:mj[0]+q;for(let v=0;v<n;v++){const i=hor?(a0+v)*M.w+u:u*M.w+a0+v,j=v+oi,p=j>=0&&j<n?pr[j]:0,p2=j+1>=0&&j+1<n?pr[j+1]:0,L=p*(1-of)+p2*of-caida,b=M.B[i],t=M.A[i],al=b?b*PISO:t?ARB:0;cu[v]=L>al?L:al;
+const px=hor?u:a0+v,py=hor?a0+v:u;if(px>=x0&&px<x1&&py>=y0&&py<y1)out[(py-y0)*w+px-x0]=b?2:t?3:L>1.2?1:0}const tmp=pr;pr=cu;cu=tmp}
+return{x0,y0,w,h,k,d:out}}
+
+function leer(b){let p=0;const v=()=>{let r=0,m=1,c;do{c=b[p++];r+=(c&127)*m;m*=128}while(c>127);return r},s=()=>{const a=v();return a%2?-(a+1)/2:a/2},pt=()=>{const n=v(),o=new Int32Array(n*2);let x=v(),y=v();o[0]=x;o[1]=y;for(let i=1;i<n;i++){x+=s();y+=s();o[2*i]=x;o[2*i+1]=y}return o};
+let n=v();for(let i=0;i<n;i++){const c=v(),m=v();ways.push({k:c>>1,s:c&1,m,p:pt()})}n=v();for(let i=0;i<n;i++)pol.push([v(),pt()]);
+T=new Uint8Array(GW*GH);n=v();let t=0;for(let i=0;i<n;i++){t+=v();for(const j of[0,1,GW,GW+1])if(t+j<T.length)T[t+j]=1}
+n=v();names=new TextDecoder().decode(b.subarray(p,p+n)).split('\n')}
+
+function grafo(){const id=new Map(),xs=[],ys=[],a=[],b=[],f=[],kk=[],ss=[];const nd=(x,y)=>{const k=x*16384+y;let i=id.get(k);if(i==null){i=xs.length;id.set(k,i);xs.push(x);ys.push(y)}return i};
+for(const w of ways){const q=w.p;let l=0;for(let i=2;i<q.length;i+=2)l+=Math.hypot(q[i]-q[i-2],q[i+1]-q[i-1]);w.l=l;if(w.m){const o=vias.get(w.m);if(!o||o.l<l)vias.set(w.m,w)}if(w.k>=14)continue;let p=nd(q[0],q[1]);for(let i=2;i<q.length;i+=2){const c=nd(q[i],q[i+1]);if(c!=p){a.push(p);b.push(c);kk.push(w.k);ss.push(w.s)}p=c}}
+nn=xs.length;X=Int32Array.from(xs);Y=Int32Array.from(ys);const m=a.length;eh=new Int32Array(nn+1);for(let i=0;i<m;i++){eh[a[i]+1]++;eh[b[i]+1]++}for(let i=0;i<nn;i++)eh[i+1]+=eh[i];const c=eh.slice();et=new Int32Array(2*m);en=new Int32Array(2*m);el=new Float32Array(m);ek=Uint8Array.from(kk);es=Uint8Array.from(ss);ex=Int32Array.from(a);
+for(let i=0;i<m;i++){el[i]=Math.hypot(X[a[i]]-X[b[i]],Y[a[i]]-Y[b[i]]);et[c[a[i]]]=b[i];en[c[a[i]]++]=i;et[c[b[i]]]=a[i];en[c[b[i]]++]=i}
+comp=new Int32Array(nn).fill(-1);let best=0;main0=0;for(let i=0;i<nn;i++)if(comp[i]<0){const st=[i];comp[i]=i;let s=0;while(st.length){const u=st.pop();s++;for(let j=eh[u];j<eh[u+1];j++)if(comp[et[j]]<0){comp[et[j]]=i;st.push(et[j])}}if(s>best){best=s;main0=i}}}
+const cerca=(x,y)=>{let b=-1,d=1e12;for(let i=0;i<nn;i++)if(comp[i]==main0){const q=(X[i]-x)**2+(Y[i]-y)**2;if(q<d){d=q;b=i}}return d<250**2?b:-1};
+
+/* Parte de cada tramo a la sombra. En calles con coches se elige la acera mejor */
+function tramo(e,u,v,S,ca){if(ca[e]>=0)return ca[e];if(es[e])return ca[e]=1;const x=X[u],y=Y[u],dx=X[v]-x,dy=Y[v]-y,l=el[e]||1,n=Math.max(1,Math.round(l/4)),ox=-dy/l,oy=dx/l,ls=ek[e]>=4&&ek[e]<=10?(ek[e]>=8?[-6,6,0]:[-3,3,0]):[0];let mj=0;
+for(const o of ls){let s=0,t=0;for(let i=0;i<n;i++){const f=(i+.5)/n,gx=Math.floor((x+dx*f+ox*o)/RS/S.k)-S.x0,gy=Math.floor((y+dy*f+oy*o)/RS/S.k)-S.y0;if(gx<0||gy<0||gx>=S.w||gy>=S.h)continue;const c=S.d[gy*S.w+gx];if(c==2&&o)continue;t++;if(c)s++}if(t>=n/2)mj=Math.max(mj,s/t)}return ca[e]=mj}
+function ruta(a,b,S,ca,w){const D=new Float64Array(nn).fill(1/0),pv=new Int32Array(nn).fill(-1),pe=new Int32Array(nn),hp=[],hk=[];const mete=(k,v)=>{let i=hp.length;hp.push(v);hk.push(k);while(i){const p=(i-1)>>1;if(hk[p]<=k)break;hp[i]=hp[p];hk[i]=hk[p];i=p}hp[i]=v;hk[i]=k};
+const saca=()=>{const v=hp[0],k=hk[0],lv=hp.pop(),lk=hk.pop(),n=hp.length;if(n){let i=0;for(;;){let c=2*i+1;if(c>=n)break;if(c+1<n&&hk[c+1]<hk[c])c++;if(hk[c]>=lk)break;hp[i]=hp[c];hk[i]=hk[c];i=c}hp[i]=lv;hk[i]=lk}return[k,v]};
+const lx0=S.x0*RS*S.k,ly0=S.y0*RS*S.k,lx1=lx0+S.w*RS*S.k,ly1=ly0+S.h*RS*S.k;D[a]=0;mete(0,a);while(hp.length){const[k,u]=saca();if(u==b)break;if(k>D[u])continue;for(let j=eh[u];j<eh[u+1];j++){const v=et[j],e=en[j];if(X[v]<lx0||Y[v]<ly0||X[v]>lx1||Y[v]>ly1)continue;const f=ek[e]==10?1.25:ek[e]==2?1.2:1,c=k+el[e]*f*(w?1+w*(1-tramo(e,u,v,S,ca)):1);if(c<D[v]){D[v]=c;pv[v]=u;pe[v]=e;mete(c,v)}}}
+if(D[b]==1/0)return null;const q=[b],ed=[];let i=b;while(i!=a){ed.push(pe[i]);i=pv[i];q.push(i)}q.reverse();ed.reverse();return{q,ed}}
+const mide=(r,S,ca)=>{let l=0,s=0;r.f=r.ed.map((e,i)=>{const f=tramo(e,r.q[i],r.q[i+1],S,ca);l+=el[e];s+=el[e]*f;return f});r.l=l;r.p=l?Math.round(s/l*100):0;return r};
+function caja(a,b){const m=350+.25*Math.hypot(X[a]-X[b],Y[a]-Y[b]),k=(Math.abs(X[a]-X[b])+2*m)*(Math.abs(Y[a]-Y[b])+2*m)/RS/RS>7e6?2:1,c=RS*k;return[Math.floor((Math.min(X[a],X[b])-m)/c),Math.floor((Math.min(Y[a],Y[b])-m)/c),Math.ceil((Math.max(X[a],X[b])+m)/c),Math.ceil((Math.max(Y[a],Y[b])+m)/c),k]}
+let vez=0;
+function calcula(){rt=null;const R=$('r'),yo=++vez;if(!P[0]&&!P[1]){R.innerHTML='<p style="grid-column:1/-1">Escribe una calle o toca el mapa para marcar de dónde sales y a dónde vas.</p>';return}if(!P[0]||!P[1]){R.innerHTML=`<p style="grid-column:1/-1">Ahora marca ${P[0]?'la llegada':'la salida'}.</p>`;return}
+const s=pos(dia,min),a=P[0].n,b=P[1].n;if(a==b){R.innerHTML='<p style="grid-column:1/-1">La salida y la llegada son el mismo sitio.</p>';return}const B=caja(a,b);const noche=s.alt<=.01,S=sombra(...B,noche?{alt:1.5,az:3}:s),ca=new Float32Array(el.length).fill(-1);const c0=ruta(a,b,S,ca,0),c1=noche?null:ruta(a,b,S,ca,4);if(!c0){R.innerHTML='<p style="grid-column:1/-1">No encuentro un camino a pie entre esos dos puntos.</p>';return}
+mide(c0,S,ca);if(c1)mide(c1,S,ca);const igual=c1&&(c1.p<=c0.p||c1.q.join()==c0.q.join());rt={c0,c1:igual?null:c1,noche};const mi=l=>Math.max(1,Math.round(l/80)),di=l=>l<950?Math.round(l/10)*10+' m':E(Math.round(l/100)/10)+' km';
+R.innerHTML=noche?`<div class="c" style="grid-column:1/-1"><b>${mi(c0.l)} min</b><p>${di(c0.l)}. A esa hora no hay sol.</p></div>`:(igual?`<div class="c s" style="grid-column:1/-1"><b>${c0.p} % a la sombra</b><p>El camino más corto es también el que más sombra tiene: ${mi(c0.l)} min, ${di(c0.l)}.</p></div>`:`<div class="c"><b>${c1.p} % sombra</b><p>Con más sombra: ${mi(c1.l)} min</p></div><div class="c s"><b>${c0.p} % sombra</b><p>Más corto: ${mi(c0.l)} min</p></div>`)+'<div id="hs"><p>Sombra en el mejor camino, hora a hora. Toca una para verla.</p><div id="hb"></div></div>';
+if(!noche)setTimeout(()=>horas(yo,a,b,B),30)}
+async function horas(yo,a,b,B){const hs=[];for(let h=7;h<=21;h++)if(pos(dia,h*60).alt>.05)hs.push(h);$('hb').innerHTML=hs.map(h=>`<button type="button" data-h="${h}" class="${Math.round(min/60)==h?'on':''}"><s><i></i></s><span>${h}</span></button>`).join('');for(const h of hs){await new Promise(r=>setTimeout(r));if(yo!=vez)return;const S=sombra(...B,pos(dia,h*60)),ca=new Float32Array(el.length).fill(-1),r=ruta(a,b,S,ca,4);if(!r)continue;mide(r,S,ca);const q=$('hb')?.querySelector(`[data-h="${h}"]`);if(!q)return;q.querySelector('i').style.height=r.p+'%';q.setAttribute('aria-label',`A las ${h}: ${r.p} por ciento a la sombra`);q.title=r.p+' %'}}
+
+/* Dibujo */
+const sx=x=>(x-vx)*z+cw/2,sy=y=>(y-vy)*z+ch/2,traza=(p,c)=>{cx.beginPath();for(let i=0;i<p.length;i+=2)i?cx.lineTo(sx(p[i]),sy(p[i+1])):cx.moveTo(sx(p[0]),sy(p[1]));if(c)cx.closePath()};
+const ve=p=>{const m=60/z,a=vx-cw/2/z-m,b=vx+cw/2/z+m,c=vy-ch/2/z-m,d=vy+ch/2/z+m;for(let i=0;i<p.length;i+=2)if(p[i]>a&&p[i]<b&&p[i+1]>c&&p[i+1]<d)return true;return p.length<8?false:(p[0]<a)!=(p[p.length>>1&~1]<a)};
+const COL=[[0,0,0,0],[66,88,170,150],[203,185,164,255],[74,140,78,205]];
+function capa(){const s=pos(dia,min),k=z>=.32?1:z>=.16?2:4,c=RS*k,m=80/z;const S=sombra(Math.floor((vx-cw/2/z-m)/c),Math.floor((vy-ch/2/z-m)/c),Math.ceil((vx+cw/2/z+m)/c),Math.ceil((vy+ch/2/z+m)/c),k,s.alt>0?s:{alt:1.5,az:3});sm=null;if(!S)return;const o=document.createElement('canvas');o.width=S.w;o.height=S.h;const g=o.getContext('2d'),I=g.createImageData(S.w,S.h),n=s.alt<=0;for(let i=0;i<S.d.length;i++){const q=COL[n&&S.d[i]==0?1:S.d[i]];I.data[4*i]=q[0];I.data[4*i+1]=q[1];I.data[4*i+2]=q[2];I.data[4*i+3]=q[3]}g.putImageData(I,0,0);sm={o,x:S.x0*c,y:S.y0*c,w:S.w*c,h:S.h*c}}
+const ANC=[0,1.2,.7,.8,2,2,2,1.4,3,4,5,.8,.9,0,6,7];
+function pinta(){pend=0;cx.setTransform(dp,0,0,dp,0,0);cx.fillStyle='#ffe9ab';cx.fillRect(0,0,cw,ch);
+for(const[k,p]of pol)if((k==0||k==2)&&ve(p)){cx.fillStyle=k?'#ffdf9a':'#cfe39a';traza(p,1);cx.fill()}
+cx.fillStyle='#8fd3e8';cx.beginPath();MAR.forEach((q,i)=>i?cx.lineTo(sx(q[0]),sy(q[1])):cx.moveTo(sx(q[0]),sy(q[1])));cx.fill();for(const[k,p]of pol)if(k==1&&ve(p)){traza(p,1);cx.fill()}
+cx.lineCap=cx.lineJoin='round';cx.strokeStyle='#fff6d6';for(const w of ways)if(w.k>3&&w.k!=11&&w.k!=12&&w.k!=13&&!w.s&&(z>.18||w.k>=8)&&ve(w.p)){cx.lineWidth=Math.max(1,ANC[w.k]*z*2.4);traza(w.p);cx.stroke()}
+if(sm){cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(sm.o,sx(sm.x),sy(sm.y),sm.w*z,sm.h*z)}
+letras();if(rt){linea(rt.c0,'#c2410c',rt.c1?[2,9]:0);if(rt.c1)linea(rt.c1,'#101a4d',0)}P.forEach((p,i)=>p&&pin(p,i))}
+function linea(r,c,d){cx.beginPath();r.q.forEach((n,i)=>i?cx.lineTo(sx(X[n]),sy(Y[n])):cx.moveTo(sx(X[n]),sy(Y[n])));cx.setLineDash([]);cx.strokeStyle='#fff';cx.lineWidth=9;cx.stroke();cx.setLineDash(d||[]);cx.strokeStyle=c;cx.lineWidth=5;cx.stroke();cx.setLineDash([])}
+function pin(p,i){const x=sx(X[p.n]),y=sy(Y[p.n]);cx.beginPath();cx.arc(x,y,13,0,7);cx.fillStyle=i?'#101a4d':'#fff';cx.fill();cx.strokeStyle=i?'#fff':'#101a4d';cx.lineWidth=3;cx.stroke();cx.fillStyle=i?'#fff':'#101a4d';cx.font='700 14px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(i?'B':'A',x,y+.5)}
+function letras(){if(z<.22)return;const oc=[],ya=new Map();cx.textAlign='center';cx.textBaseline='middle';const l=ways.filter(w=>w.m&&(z>.9||w.k>=8||(z>.45&&(w.k==1||w.k==5||w.k==4)&&w.l*z>70))&&ve(w.p)).sort((a,b)=>b.k*200+b.l-a.k*200-a.l);
+for(const w of l){const p=w.p;let b=0,m=0;for(let i=2;i<p.length;i+=2){const d=Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]);const x=sx((p[i]+p[i-2])/2),y=sy((p[i+1]+p[i-1])/2);if(d>b&&x>0&&y>0&&x<cw&&y<ch){b=d;m=i}}if(!m)continue;const t=names[w.m],f=w.k>=8?14:13;cx.font=`600 ${f}px system-ui,sans-serif`;const tw=cx.measureText(t).width;if(w.l*z<tw*.8)continue;const x=sx((p[m]+p[m-2])/2),y=sy((p[m+1]+p[m-1])/2);if((ya.get(w.m)||[]).some(q=>Math.hypot(q[0]-x,q[1]-y)<380))continue;let an=Math.atan2(p[m+1]-p[m-1],p[m]-p[m-2]);if(an>Math.PI/2)an-=Math.PI;if(an<-Math.PI/2)an+=Math.PI;const pts=[];for(let q=-tw/2;q<=tw/2;q+=12)pts.push([x+Math.cos(an)*q,y+Math.sin(an)*q]);if(pts.some(a=>oc.some(o=>Math.abs(o[0]-a[0])<16&&Math.abs(o[1]-a[1])<16)))continue;oc.push(...pts);ya.set(w.m,[...(ya.get(w.m)||[]),[x,y]]);cx.save();cx.translate(x,y);cx.rotate(an);cx.lineWidth=4;cx.strokeStyle='rgba(255,255,255,.92)';cx.strokeText(t,0,0);cx.fillStyle='#17204a';cx.fillText(t,0,0);cx.restore()}}
+const pide=()=>{if(!pend)pend=requestAnimationFrame(pinta)};let tc;const mueve=()=>{vx=Math.min(13900,Math.max(0,vx));vy=Math.min(9000,Math.max(0,vy));pide();clearTimeout(tc);tc=setTimeout(()=>{capa();pide()},130)};
+const zoom=(f,x=cw/2,y=ch/2)=>{const a=(x-cw/2)/z+vx,b=(y-ch/2)/z+vy;z=Math.min(5,Math.max(.09,z*f));vx=a-(x-cw/2)/z;vy=b-(y-ch/2)/z;mueve()};
+
+/* Hora y día */
+const hoy=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),g=t=>p.find(a=>a.type==t).value;return[`${g('year')}-${g('month')}-${g('day')}`,(+g('hour')%24)*60+ +g('minute')]};
+const hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+function hora(){$('hh').textContent=hm(min);$('h').value=min;$('h').setAttribute('aria-valuetext',hm(min));$('dia').value=dia;let a=0,b=0;for(let m=240;m<1430;m+=2){const o=pos(dia,m).alt>-.0145;if(o&&!a)a=m;if(o)b=m}$('sol').textContent=`Sale a las ${hm(a)} y se pone a las ${hm(b)}`;const n=pos(dia,min).alt<=0;$('av').hidden=!n;if(n)$('av').textContent='A esta hora es de noche'}
+let tr;function cambia(){hora();capa();pide();clearTimeout(tr);tr=setTimeout(()=>{calcula();pide()},220)}
+$('h').oninput=e=>{min=+e.target.value;cambia()};$('dia').onchange=e=>{if(/^\d{4}-\d\d-\d\d$/.test(e.target.value)){dia=e.target.value;cambia()}};$('ya').onclick=()=>{[dia,min]=hoy();min=Math.min(1320,Math.max(360,Math.round(min/10)*10));cambia()};$('ver').onclick=()=>{dia=(dia.slice(0,4)||hoy()[0].slice(0,4))+'-07-15';cambia()};
+$('r').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){min=b.dataset.h*60;cambia()}});
+
+/* Puntos */
+const sin=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function busca(t){const q=sin(t);if(q.length<3)return 0;let b=0,c=0;for(const[i,w]of vias){const n=sin(names[i]);const s=n==q?1e6:n.endsWith(' '+q)?1e5+w.l:n.includes(q)?w.l:0;if(s>c){c=s;b=i}}return b}
+function pon(i,n,t){P[i]={n,t};$(i?'a':'de').value=t}
+function calle(i,t){const m=busca(t);if(!m)return false;const w=vias.get(m),p=w.p,h=(p.length>>2)*2,n=w.k<14?cerca(p[h],p[h+1]):-1;if(n<0)return false;pon(i,n,names[m]);return true}
+const encuadra=()=>{const q=P.filter(Boolean).map(p=>[X[p.n],Y[p.n]]);if(!q.length)return;if(q.length==1){vx=q[0][0];vy=q[0][1];z=Math.max(z,.8)}else{vx=(q[0][0]+q[1][0])/2;vy=(q[0][1]+q[1][1])/2;z=Math.min(2,.72*cw/(Math.abs(q[0][0]-q[1][0])+60),.62*ch/(Math.abs(q[0][1]-q[1][1])+60))}};
+['de','a'].forEach((k,i)=>$(k).onchange=e=>{const v=e.target.value;if(!v.trim()){P[i]=null;calcula();pide();return}if(calle(i,v)){encuadra();capa();calcula();pide()}else{P[i]=null;calcula();$('r').innerHTML='<p style="grid-column:1/-1">No encuentro esa calle. Prueba con otra o toca el mapa.</p>';pide()}});
+$('f').onsubmit=e=>{e.preventDefault();document.activeElement.blur()};$('lim').onclick=()=>{P=[null,null];$('de').value=$('a').value='';calcula();pide()};
+const toca=(x,y)=>{const n=cerca((x-cw/2)/z+vx,(y-ch/2)/z+vy);if(n<0){$('r').innerHTML='<p style="grid-column:1/-1">Ahí no hay ninguna calle cerca.</p>';return}const i=!P[0]?0:!P[1]?1:0;if(P[0]&&P[1]){P=[null,null];$('a').value=''}pon(i,n,'Punto del mapa');calcula();pide()};
+const pu=new Map();let mv=0,d0=0;const xy=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pu.set(e.pointerId,xy(e));if(pu.size==1)mv=0;d0=0};
+cv.onpointermove=e=>{const a=pu.get(e.pointerId);if(!a)return;const b=xy(e);if(pu.size==1){mv+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(mv>6){vx-=(b[0]-a[0])/z;vy-=(b[1]-a[1])/z;mueve()}}pu.set(e.pointerId,b);if(pu.size==2){mv=99;const[p,q]=[...pu.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d0)zoom(d/d0,(p[0]+q[0])/2,(p[1]+q[1])/2);d0=d}};
+cv.onpointerup=e=>{const s=pu.size;pu.delete(e.pointerId);d0=0;if(s==1&&mv<=6)toca(...xy(e))};cv.onpointercancel=e=>{pu.delete(e.pointerId);d0=0;mv=99};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),...xy(e))},{passive:false});cv.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){vx+=k[0]*80/z;vy+=k[1]*80/z;mueve();e.preventDefault()}else if(e.key=='+')zoom(1.4);else if(e.key=='-')zoom(1/1.4)};
+$('mas').onclick=()=>zoom(1.5);$('men').onclick=()=>zoom(1/1.5);$('info').onclick=()=>$('g').showModal();$('ok').onclick=()=>$('g').close();
+const mide2=()=>{const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;cw=r.width;ch=r.height;dp=Math.min(2,devicePixelRatio||1);cv.width=cw*dp;cv.height=ch*dp;if(H){capa();pinta()}};
+(async()=>{try{H=await inf(ALTURAS);leer(await inf(CALLES))}catch(e){$('av').textContent='No se ha podido cargar el mapa. Prueba con un navegador más nuevo.';return}
+grafo();$('cl').innerHTML=[...vias.values()].filter(w=>w.k<14).map(w=>names[w.m]).sort((a,b)=>a.localeCompare(b,'es')).map(n=>`<option value="${n.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}">`).join('');
+const hot=window.claude?.hot,ini=s=>{const t=hoy(),mes=+t[0].slice(5,7);dia=t[0];min=1020;if(mes<5||mes>10)dia=t[0].slice(0,4)+'-07-15';else min=Math.min(1200,Math.max(480,Math.round(t[1]/10)*10));if(s&&s.dia){dia=s.dia;min=s.min;P=s.P.map(p=>p&&p.n<nn?p:null);P.forEach((p,i)=>$(i?'a':'de').value=p?p.t:'')}else{calle(0,'Calle Explanada de la Estación');calle(1,'Plaza de la Merced')}
+const r=cv.getBoundingClientRect();cw=r.width;ch=r.height;encuadra();hora();calcula();mide2();const o=new ResizeObserver(mide2);o.observe(document.querySelector('main'))};
+hot?.snapshot?.(()=>({dia,min,P}));hot?.ready?hot.ready(ini):ini(hot?.data);})();
+}
+</script></body></html>
