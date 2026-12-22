@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruido de noche en mi barrio</title>
+<meta name="claude:search" content="Página para medir el ruido nocturno de las calles de un barrio y compararlas entre sí. Se apuntan los decibelios por tramo de calle, noche y hora, y sale una gráfica, un plano de puntos y una tabla para copiar. Tiene aparte un cuaderno privado para anotar humedades, ruidos y averías de un edificio. Cabecera morada con barras de color coral.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1019);--ink:light-dark(#2a1128,#f8eef6);--soft:light-dark(#6d5269,#c5adc1);--line:light-dark(#e4d8e2,#46324a);--deep:light-dark(#4a1545,#3a1036);--tint:light-dark(#f8f0f6,#271826);--hot:light-dark(#c93a1e,#ff8d72);--ok:light-dark(#1d6f86,#79cbe0);--mid:light-dark(#a85c00,#f5b35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,44px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,50px);line-height:1.05;max-width:18ch;text-wrap:balance}h2{font-size:26px;line-height:1.15}h3{font-size:18px}a{color:var(--hot)}
+input,select,button,textarea{font:inherit;font-size:16px;min-height:46px;border-radius:8px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}[hidden]{display:none!important}
+.b{border:0;background:var(--deep);color:#fff;padding:0 22px;font-weight:600;cursor:pointer}.l{border:0;background:none;color:var(--hot);padding:0;text-decoration:underline;cursor:pointer;min-height:44px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:18px;align-items:start}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}label small,.nota{font-weight:400;color:var(--soft);font-size:14px}
+form input,form select,form textarea{width:100%;font-weight:400;border:1px solid var(--soft);padding:0 12px;background:var(--bg);color:var(--ink)}form textarea{padding:10px 12px;min-height:92px}
+.todo{grid-column:1/-1}.msg{min-height:1.5em;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.nav{background:var(--deep);padding:0 max(5vw,16px)}.nav div{max-width:1080px;margin:auto;display:flex;flex-wrap:wrap;gap:0 26px}.nav a{color:#f3d9ee;text-decoration:none;display:inline-flex;align-items:center;min-height:50px;border-bottom:4px solid transparent;font-weight:600}.nav a[aria-current]{color:#fff;border-color:#ff8d72}</style>
+<nav class="nav" aria-label="Partes"><div><a href="#calle">Mi barrio</a><a href="#edificio">Mi edificio, privado</a></div></nav>
+<div id="v-calle">
+<style>
+.top{background:var(--deep);color:#fff;padding-top:clamp(18px,3vw,32px)}.top p{color:#f0dcec;max-width:62ch}.top h1+p{margin-top:12px}
+#ej{display:inline-block;margin-top:20px;background:#ff8d72;color:#2a1128;font-weight:600;padding:5px 12px;border-radius:6px}
+#barras{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}#barras li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:4px 24px;align-items:center}
+#barras b{display:block;line-height:1.25}#barras small{color:#f0dcec;font-size:14px}
+.pista{position:relative;height:34px;background:#ffffff1f;border-radius:5px}.pista i{position:absolute;inset:0 auto 0 0;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:9px;font-style:normal;font-weight:700;color:#2a1128;white-space:nowrap}
+.pista u{position:absolute;top:-5px;bottom:-5px;width:2px;background:#fff}
+.clave{margin-top:16px;font-size:15px}
+@media(max-width:640px){#barras li{grid-template-columns:1fr}}
+</style>
+<header class="top band"><div class="in">
+<h1>Ruido de noche en mi barrio</h1>
+<p id="lema">Mide las mismas calles, a las mismas horas, varias noches. Así se ve cuáles son las más ruidosas.</p>
+<p id="ej" hidden>Ejemplo inventado. Desaparece con tu primera medida.</p>
+<ul id="barras"></ul>
+<p class="clave">La raya blanca marca 55 dB, el objetivo de calidad que fija la norma española para la noche en zonas residenciales. Esa norma usa la media de todo un año, medida con sonómetro. Pasarse aquí es una pista, no una infracción.</p>
+</div></header>
+<section class="band"><div class="in"><h2>Apuntar una medida</h2>
+<form id="fr">
+<label>Barrio<input id="r-barrio" required maxlength="50" autocomplete="off" placeholder="Por ejemplo: La Trinidad"></label>
+<label>Calle y tramo<input id="r-tramo" required maxlength="90" autocomplete="off" placeholder="Calle X, entre calle Y y calle Z"><small>Sin número de portal ni nombre de bares.</small></label>
+<label>Noche del día<input id="r-noche" type="date" required><small>Si mides a la 1:00, pon el día en que empezó la noche.</small></label>
+<label>Hora<select id="r-hora"><option value="23">23:00</option><option value="1">1:00</option></select></label>
+<label>Decibelios, media de 5 minutos<input id="r-db" type="number" min="20" max="110" step="0.1" inputmode="decimal" required placeholder="Por ejemplo: 58"><small>En la app se llama Leq o LAeq.</small></label>
+<label>Qué se oía más<select id="r-que"><option>Tráfico</option><option>Gente en la calle</option><option>Música</option><option>Basura o limpieza</option><option>Obras o máquinas</option><option>Nada en especial</option></select></label>
+<label>Con qué has medido<select id="r-con"><option>Móvil</option><option>Sonómetro</option></select></label>
+<label>Punto en el mapa, si quieres<input id="r-punto" autocomplete="off" placeholder="36.7213, -4.4213"><small>En Google Maps, mantén pulsado el sitio y copia los dos números.</small></label>
+<div class="todo"><button class="b">Guardar medida</button> <span class="msg" id="r-msg" role="status"></span></div>
+</form><p class="nota" id="r-guarda" style="margin-top:10px">Comprobando dónde se guarda…</p></div></section>
+<style>#plano{width:100%;height:auto;display:block;background:var(--tint);border-radius:8px;margin-top:16px}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}th,td{text-align:left;padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0;color:var(--soft);font-weight:600}
+@media(max-width:700px){thead{display:none}tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line);padding:10px 0}td{border:0;padding:1px 0}td:first-child{grid-column:1/-1;font-weight:600}}</style>
+<section class="band" id="s-datos" hidden style="padding-top:0"><div class="in">
+<div id="s-plano" hidden><h2>Plano de puntos</h2><svg id="plano" viewBox="0 0 900 520" role="img" aria-label="Posición de los tramos medidos"></svg></div>
+<h2 style="margin-top:28px">Todas las medidas</h2>
+<table id="tabla"><thead><tr><th>Tramo</th><th>Noche</th><th>Hora</th><th>dB</th><th>Se oía</th><th></th></tr></thead><tbody></tbody></table>
+<p style="margin-top:12px"><button class="b" id="r-copia" type="button">Copiar tabla para Excel</button> <span class="msg" id="c-msg" role="status"></span></p>
+</div></section>
+<style>.tint{background:var(--tint)}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 44px;margin-top:16px}.cols ol,.cols ul{margin:6px 0 0;padding-left:22px}.cols li{margin-bottom:5px}</style>
+<section class="tint band"><div class="in"><h2>Cómo medir para que sirva</h2><div class="cols">
+<div><h3>El plan</h3><ol><li>Elige un barrio y 10 tramos de calle.</li><li>Ve 3 noches: una entre semana, un viernes y un sábado.</li><li>Mide cada tramo a las 23:00 y a la 1:00.</li><li>Ve siempre con alguien.</li></ol><p style="margin-top:8px">Si no te da tiempo a hacer 10 tramos en una hora, haz 5.</p></div>
+<div><h3>Cada medida</h3><ul><li>Usa siempre el mismo móvil y la misma app, sin funda.</li><li>Párate a 2 metros de la pared, con el micro hacia la calle.</li><li>Espera 5 minutos sin hablar y apunta la media.</li><li>No midas con lluvia ni viento.</li></ul></div>
+<div><h3>Para no tener problemas</h3><ul><li>Apunta solo decibelios. No grabes audio ni hagas fotos de gente.</li><li>Mide desde la calle, nunca hacia una casa concreta.</li><li>No señales a bares, portales ni vecinos.</li><li>Un móvil puede fallar varios decibelios. No vale como prueba: para denunciar hace falta una medición oficial.</li></ul></div>
+</div></div></section>
+</div>
+<div id="v-edificio" hidden>
+<header class="top band"><div class="in"><h1>El cuaderno de mi edificio</h1><p>Apunta humedades, ruidos y averías con su fecha. Si un día tienes que hablar con el casero, la comunidad o el seguro, lo tienes todo en orden.</p><p id="e-guarda" style="margin-top:12px">Comprobando dónde se guarda…</p></div></header>
+<section class="band"><div class="in"><h2>Apuntar algo</h2>
+<form id="fe">
+<label>Qué es<select id="e-tipo"><option>Humedad</option><option>Ruido</option><option>Avería</option><option>Otra cosa</option></select></label>
+<label>Fecha<input id="e-fecha" type="date" required></label>
+<label>Dónde<input id="e-lugar" required maxlength="80" autocomplete="off" placeholder="Por ejemplo: techo del baño"></label>
+<label>A quién has avisado<input id="e-aviso" maxlength="120" autocomplete="off" placeholder="Por ejemplo: al administrador, por email"></label>
+<label class="todo">Qué pasa<textarea id="e-texto" required maxlength="1500" placeholder="Por ejemplo: mancha de 30 cm. Crece cuando llueve."></textarea><small>Cuenta hechos: qué, cuándo y cuánto dura. No pongas nombres de vecinos.</small></label>
+<div class="todo"><button class="b">Guardar en mi cuaderno</button> <span class="msg" id="e-msg" role="status"></span></div>
+</form></div></section>
+<style>#hist{list-style:none;margin:14px 0 0;padding:0}#hist li{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px}#hist p{white-space:pre-wrap;max-width:68ch;overflow-wrap:anywhere}#hist .g{display:flex;flex-wrap:wrap;gap:0 20px}.ok{color:var(--ok);font-weight:600}.mal{color:var(--hot);font-weight:600}@media(max-width:640px){#hist li{grid-template-columns:1fr}}</style>
+<section class="band" style="padding-top:0"><div class="in"><h2>Historial</h2><p id="h-n" style="margin-top:8px"></p><ul id="hist"></ul>
+<p style="margin-top:14px"><button class="b" id="e-copia" type="button" hidden>Copiar historial en orden</button> <span class="msg" id="h-msg" role="status"></span></p></div></section>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fecha=f=>/^\d{4}-\d\d-\d\d$/.test(f)?new Date(f+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}):'';
+const num=n=>n.toLocaleString('es-ES',{maximumFractionDigits:0});
+const media=l=>10*Math.log10(l.reduce((s,x)=>s+10**(x/10),0)/l.length); // media de energía, como se promedian los decibelios
+// --- guardado
+function local(k,cb){const lee=()=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}},pon=l=>{localStorage.setItem(k,JSON.stringify(l));cb(l)};cb(lee());
+ return{add:async o=>pon([...lee(),{...o,id:'l'+Date.now()+Math.random().toString(36).slice(2,6)}]),set:async(id,o)=>pon([...lee().filter(x=>x.id!=id),{...o,id}]),del:async id=>pon(lee().filter(x=>x.id!=id))}}
+function nube(c,cb,mal){c.onSnapshot(s=>cb(s.docs.map(d=>({...d.data(),id:d.id}))),mal);const sin=({id,...o})=>o;return{add:o=>c.doc().set(o),set:(id,o)=>c.doc(id).set(sin(o)),del:id=>c.doc(id).delete()}}
+const espera=p=>Promise.race([Promise.resolve(p).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),9000))]);
+let L=[],H=[],AL,AH;
+const listo=(async()=>{const db=await espera(window.claude?.use?.('db')??null),us=db?await espera(window.claude.use('user')):null,uid=us?await espera(us.id()):null;
+ if(db){AL=nube(db.collection('lecturas'),l=>{L=l;calle()},()=>$('r-guarda').textContent='Ahora no se pueden leer las medidas guardadas. Vuelve a abrir la página más tarde.');$('r-guarda').textContent='Se guarda en esta página. Si la compartes, los demás verán las medidas, sin tu nombre.'}
+ else{AL=local('ruido-lecturas-v1',l=>{L=l;calle()});$('r-guarda').textContent='Se guarda solo en este navegador. Copia la tabla de vez en cuando para no perderla.'}
+ if(uid){AH=nube(db.collection('data/users/'+uid),l=>{H=l;casa()},()=>$('e-guarda').textContent='Ahora no se puede leer el cuaderno. Vuelve a abrir la página más tarde.');$('e-guarda').textContent='Solo lo ves tú con tu cuenta, aunque compartas la página.'}
+ else{AH=local('ruido-edificio-v1',l=>{H=l;casa()});$('e-guarda').textContent='Se guarda solo en este navegador. Copia el historial de vez en cuando para no perderlo.'}
+})();
+// --- calle
+const EJ=[['Tramo A, avenida',[68,66,70,64,69,67]],['Tramo B, calle con terrazas',[63,57,68,66,67,65]],['Tramo C, calle estrecha',[56,51,58,53,57,54]],['Tramo D, plaza',[52,47,57,50,55,49]],['Tramo E, calle peatonal',[48,43,49,45,47,44]]].flatMap(([t,v])=>v.map((db,i)=>({barrio:'Ejemplo',tramo:t,noche:'2026-12-1'+(i>>1),hora:i%2?1:23,db})));
+const vale=x=>x&&typeof x.tramo=='string'&&+x.db>=20&&+x.db<=110;
+function grupos(l){const m=new Map;for(const x of l.filter(vale)){const k=(x.barrio+'|'+x.tramo).toLowerCase().replace(/\s+/g,' ').trim();(m.get(k)||m.set(k,{b:x.barrio,t:x.tramo,l:[]}).get(k)).l.push(x)}
+ return[...m.values()].map(g=>{const v=h=>g.l.filter(x=>+x.hora==h).map(x=>+x.db);return{...g,m:media(g.l.map(x=>+x.db)),a:v(23),c:v(1),n:new Set(g.l.map(x=>x.noche)).size,p:g.l.find(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lon))}}).sort((x,y)=>y.m-x.m)}
+const col=m=>m>=65?'#ff8d72':m>=55?'#ffc47a':'#9fdcec';
+function calle(){const real=L.filter(vale),ej=!real.length,g=grupos(ej?EJ:real),X=d=>Math.max(0,Math.min(100,(d-30)/50*100));
+ $('ej').hidden=!ej;
+ $('barras').innerHTML=g.map(x=>`<li><div><b>${esc(x.t)}</b><small>${ej?'':esc(x.b)+' · '}${x.a.length?'23:00: '+num(media(x.a))+' dB':''}${x.a.length&&x.c.length?' · ':''}${x.c.length?'1:00: '+num(media(x.c))+' dB':''} · ${x.n==1?'1 noche':x.n+' noches'}${x.n<3?', faltan '+(3-x.n):''}</small></div><div class="pista"><i style="width:${Math.max(18,X(x.m))}%;background:${col(x.m)}">${num(x.m)} dB</i><u style="left:${X(55)}%"></u></div></li>`).join('');
+ $('s-datos').hidden=ej;
+ $('tabla').tBodies[0].innerHTML=[...real].sort((a,b)=>String(b.noche).localeCompare(String(a.noche))||String(a.tramo).localeCompare(String(b.tramo))).map(x=>`<tr><td>${esc(x.tramo)}, ${esc(x.barrio)}</td><td>${fecha(x.noche)}</td><td>${+x.hora==1?'1:00':'23:00'}</td><td>${(+x.db).toLocaleString('es-ES')} dB</td><td>${esc(x.que)}</td><td><button class="l" type="button" data-id="${esc(x.id)}">Borrar</button></td></tr>`).join('');
+ const P=g.filter(x=>x.p);$('s-plano').hidden=ej||P.length<2;if(ej||P.length<2)return;
+ const la=P.map(x=>x.p.lat),lo=P.map(x=>x.p.lon),cy=(Math.min(...la)+Math.max(...la))/2,cx=(Math.min(...lo)+Math.max(...lo))/2,kx=111320*Math.cos(cy*Math.PI/180),ky=110950;
+ const ancho=Math.max((Math.max(...lo)-Math.min(...lo))*kx,60),alto=Math.max((Math.max(...la)-Math.min(...la))*ky,60),W=Math.max(320,Math.min(900,$('plano').clientWidth||900)),A=Math.round(Math.max(300,W*.55)),e=Math.min((W-190)/ancho,(A-150)/alto),paso=[20,50,100,200,500,1000,2000,5000].find(m=>m*e>60)||5000;
+ $('plano').setAttribute('viewBox',`0 0 ${W} ${A}`);$('plano').innerHTML=P.map(x=>{const px=W/2+(x.p.lon-cx)*kx*e,py=A/2-20-(x.p.lat-cy)*ky*e;return`<circle cx="${px}" cy="${py}" r="22" fill="${col(x.m)}" stroke="var(--ink)" stroke-width="2"/><text x="${px}" y="${py+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#2a1128">${num(x.m)}</text><text x="${px}" y="${py+40}" text-anchor="middle" font-size="14" fill="var(--ink)">${esc(x.t.length>24?x.t.slice(0,23)+'…':x.t)}</text>`}).join('')+`<path d="M16 ${A-14}h${paso*e}" stroke="var(--ink)" stroke-width="4"/><text x="16" y="${A-22}" font-size="14" fill="var(--ink)">${paso} m</text><text x="${W-14}" y="24" text-anchor="end" font-size="14" fill="var(--ink)">Norte arriba</text>`}
+$('fr').addEventListener('submit',async ev=>{ev.preventDefault();const v=i=>$('r-'+i).value.trim(),m=t=>$('r-msg').textContent=t;
+ if(/(,|n[º°o.]|núm\S*|portal)\s*\d+\s*$/i.test(v('tramo')))return m('Quita el número de portal y pon entre qué calles está.');
+ const o={barrio:v('barrio'),tramo:v('tramo'),noche:v('noche'),hora:+v('hora'),db:+v('db'),que:v('que'),con:v('con')};
+ if(o.noche>iso(new Date))return m('Esa noche aún no ha llegado.');
+ if(v('punto')){const q=v('punto').match(/^\(?\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*\)?$/);if(!q||Math.abs(q[1])>90||Math.abs(q[2])>180)return m('El punto debe tener esta forma: 36.7213, -4.4213');o.lat=+(+q[1]).toFixed(4);o.lon=+(+q[2]).toFixed(4)}
+ m('Guardando…');await listo;try{await AL.add(o);$('r-db').value='';m('Guardada. Puedes apuntar otra.')}catch{m('No se ha podido guardar con tu acceso a esta página.')}});
+let papel=null;
+$('tabla').addEventListener('click',async e=>{const b=e.target.closest('[data-id]');if(!b)return;const x=L.find(y=>y.id==b.dataset.id);try{await AL.del(x.id);papel=()=>AL.set(x.id,x);desh('r-msg','Medida borrada.')}catch{$('r-msg').textContent='No se ha podido borrar.'}});
+function desh(i,t){const s=$(i),b=document.createElement('button');b.type='button';b.className='l';b.textContent='Deshacer';b.onclick=async()=>{try{await papel();s.textContent='Recuperada.'}catch{s.textContent='No se ha podido recuperar.'}};s.textContent=t+' ';s.append(b);s.scrollIntoView({block:'center'})}
+const copia=async(t,i)=>{try{await navigator.clipboard.writeText(t);$(i).textContent='Copiado.'}catch{$(i).textContent='Tu navegador no deja copiar aquí.'}};
+const lim=s=>{s=String(s??'').replace(/[\t\n\r]+/g,' ');return/^[=+@-]/.test(s)?"'"+s:s};
+$('r-copia').onclick=()=>copia(['Barrio\tTramo\tNoche\tHora\tdB\tSe oía\tMedido con\tLatitud\tLongitud',...L.filter(vale).map(x=>[lim(x.barrio),lim(x.tramo),lim(x.noche),x.hora==1?'1:00':'23:00',String(x.db).replace('.',','),lim(x.que),lim(x.con),x.lat??'',x.lon??''].join('\t'))].join('\n'),'c-msg');
+// --- edificio
+const orden=()=>[...H].filter(x=>x&&x.texto).sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
+function casa(){const l=orden().reverse(),a=l.filter(x=>!x.fin).length;$('h-n').textContent=l.length?(l.length==1?'1 apunte':l.length+' apuntes')+', '+a+' sin arreglar.':'Aún no hay nada apuntado.';$('e-copia').hidden=!l.length;
+ $('hist').innerHTML=l.map(x=>`<li><div><b>${fecha(x.fecha)}</b><br>${esc(x.tipo)}</div><div><h3>${esc(x.lugar)}</h3><p>${esc(x.texto)}</p>${x.aviso?`<p class="nota">Avisado: ${esc(x.aviso)}</p>`:''}<p class="${x.fin?'ok':'mal'}">${x.fin?'Arreglado el '+fecha(x.fin):'Sin arreglar'}</p><div class="g"><button class="l" type="button" data-f="${esc(x.id)}">${x.fin?'Marcar sin arreglar':'Marcar arreglado hoy'}</button><button class="l" type="button" data-b="${esc(x.id)}">Borrar</button></div></div></li>`).join('')}
+$('fe').addEventListener('submit',async ev=>{ev.preventDefault();const v=i=>$('e-'+i).value.trim(),m=t=>$('e-msg').textContent=t;m('Guardando…');await listo;
+ try{await AH.add({tipo:v('tipo'),fecha:v('fecha'),lugar:v('lugar'),aviso:v('aviso'),texto:v('texto'),fin:''});for(const i of['lugar','aviso','texto'])$('e-'+i).value='';m('Guardado.')}catch{m('No se ha podido guardar con tu acceso a esta página.')}});
+$('hist').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const x=H.find(y=>y.id==(b.dataset.f||b.dataset.b));if(!x)return;
+ try{if(b.dataset.f)await AH.set(x.id,{...x,fin:x.fin?'':iso(new Date)});else{await AH.del(x.id);papel=()=>AH.set(x.id,x);desh('h-msg','Apunte borrado.')}}catch{$('h-msg').textContent='No se ha podido cambiar.'}});
+$('e-copia').onclick=()=>copia('Historial del edificio\n\n'+orden().map(x=>fecha(x.fecha)+'. '+x.tipo+', '+x.lugar+'\n'+x.texto+(x.aviso?'\nAvisado: '+x.aviso:'')+'\n'+(x.fin?'Arreglado el '+fecha(x.fin):'Sin arreglar')).join('\n\n'),'h-msg');
+// --- arranque
+const hoy=new Date,noche=new Date;if(hoy.getHours()<12)noche.setDate(noche.getDate()-1);$('r-noche').value=iso(noche);$('e-fecha').value=iso(hoy);$('r-hora').value=hoy.getHours()<12?'1':'23';
+function ver(){const e=location.hash=='#edificio';$('v-calle').hidden=e;$('v-edificio').hidden=!e;document.querySelectorAll('.nav a').forEach(a=>(a.hash=='#edificio')==e?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',()=>{ver();scrollTo(0,0)});ver();calle();casa();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

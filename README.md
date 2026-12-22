@@ -1,0 +1,8 @@
+# Málaga útil
+
+Dos páginas gratuitas y no oficiales sobre Málaga:
+
+- `estudiar.html`: bibliotecas y salas de estudio gratis, con lo que está abierto a cada hora. Horarios consultados el 22 de diciembre de 2026, válidos hasta el 21 de marzo de 2027.
+- `ruido.html`: para medir el ruido nocturno de un barrio y llevar un cuaderno privado de un edificio.
+
+Lo que apunta cada persona se guarda solo en su navegador. No se recogen datos. Las fuentes están al final de cada página. Hechas con ayuda de Claude.

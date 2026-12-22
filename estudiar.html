@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sitios gratis para estudiar en Málaga</title>
+<meta name="claude:search" content="Lista de bibliotecas y salas de estudio gratis de Málaga. Se elige día y hora y cada sitio aparece con una barra de horario, si está abierto, si pide reserva, su dirección y su web oficial. También se apunta cuánta gente hay y calcula la media por hora y el porcentaje de puestos ocupados. Cabecera amarilla y barras azules.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14151f);--ink:light-dark(#171a3a,#f1f1f8);--soft:light-dark(#565a78,#b1b4cc);--line:light-dark(#dcdde8,#363950);--sun:light-dark(#ffd02e,#e8b90f);--bar:light-dark(#2b3fd6,#8a99ff);--track:light-dark(#ecedf5,#262939);--hot:light-dark(#c92a1c,#ff9184)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,44px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.15}a{color:var(--bar)}
+input,select,button{font:inherit;font-size:16px;min-height:46px;border-radius:8px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--sun);color:#171a3a}.top h1{font-size:clamp(32px,5vw,50px);line-height:1.05;max-width:17ch;text-wrap:balance}
+#f{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px;align-items:end}
+#f label{display:grid;gap:6px;font-weight:600;font-size:15px;flex:1 1 150px}
+#f input,#f select{width:100%;font-weight:400;border:0;padding:0 12px;background:#fff;color:#171a3a;color-scheme:light}
+#f .chk{display:flex;align-items:center;gap:10px;flex:1 1 280px;font-weight:500}#f .chk input{flex:none;width:22px;padding:0;min-height:22px;accent-color:#2b3fd6}
+#ya{border:0;background:#171a3a;color:#fff;padding:0 20px;font-weight:600;cursor:pointer}
+</style>
+<header class="top band"><div class="in">
+<h1>Sitios gratis para estudiar en Málaga</h1>
+<form id="f">
+<label>Día<input id="dia" type="date"></label>
+<label>Hora<input id="hora" type="time"></label>
+<label>Zona<select id="zona"><option value="">Toda Málaga</option></select></label>
+<button id="ya" type="button">Ahora</button>
+<label class="chk"><input id="libre" type="checkbox">Solo sitios donde entro sin reserva ni ser de la UMA</label>
+</form></div></header>
+<style>
+#n{font-size:24px;font-weight:700;line-height:1.2}#aviso{margin-top:8px;color:var(--soft);max-width:70ch}
+#lista{list-style:none;margin:20px 0 0;padding:0}
+#lista li{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:10px 36px}
+#lista h3{font-size:19px;line-height:1.25}.est{font-weight:700}.si{color:var(--bar)}.no{color:var(--soft)}
+.d{color:var(--soft);font-size:15px}.ojo{font-size:15px;margin-top:6px;color:var(--hot)}
+.barra{position:relative;height:26px;background:var(--track);border-radius:5px}.barra i{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:5px}
+.barra b{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--hot)}
+.ejes{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:3px}
+.go{display:flex;flex-wrap:wrap;gap:0 18px}.go a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.ap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:15px}
+.ap button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px}
+.ap button:hover{border-color:var(--bar)}.res{font-size:15px;margin-top:8px}.gente{margin-top:12px}.gente b{font-size:19px;line-height:1.3;display:block}.viv{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.gente small{display:block;font-size:14px;color:var(--soft)}
+.cols24{position:relative;height:54px;margin-top:8px;border-bottom:2px solid var(--line)}.cols24 i{position:absolute;bottom:0;width:3.4%;background:var(--sun);border-radius:3px 3px 0 0}
+.ap form,.cta{display:flex;gap:8px;align-items:center;margin:0;flex-wrap:nowrap}.ap input{width:76px;min-height:44px;border:1px solid var(--soft);padding:0 10px;background:var(--bg);color:var(--ink)}
+@media(max-width:720px){#lista li{grid-template-columns:1fr}}
+</style>
+<main class="band"><div class="in">
+<p id="n" role="status" aria-live="polite"></p><p id="aviso"></p>
+<ul id="lista"></ul>
+</div></main>
+<style>.pie{background:var(--track)}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 44px}.cols h2{font-size:20px;margin-bottom:6px}.cols p+p{margin-top:8px}</style>
+<footer class="pie band"><div class="in cols">
+<div><h2>De dónde sale la gente</h2><p>Ninguno de estos sitios publica cuánta gente hay dentro en cada momento. La página lo calcula con los recuentos que se apuntan: la última hora sale como «Ahora» y el resto sirve para la media.</p><p>La media junta recuentos del mismo tipo de día, a una hora de diferencia como mucho. Con menos de 5 es solo una pista.</p><p>La media de la Biblioteca Provincial sale de sus <a href="https://www.teleprensa.com/articulo/malaga/biblioteca-publica-provincial-suma-mas-160200-usuarios-2025/202603011047372355457.html" target="_blank" rel="noopener">visitas de 2025</a>, repartidas entre los días y horas que abrió.</p><p id="guarda">Comprobando dónde se guardan los apuntes…</p></div>
+<div><h2>De dónde salen los horarios</h2><p>De las webs del <a href="https://bibliotecas.malaga.eu/es/quienes-somos/Horarios/" target="_blank" rel="noopener">Ayuntamiento</a>, <a href="https://educacion.malaga.eu/salas-de-estudio-la-capsula/" target="_blank" rel="noopener">salas de estudio</a>, <a href="https://www.malaga.es/bibcanovas/1079/localizacion-y-horarios" target="_blank" rel="noopener">Diputación</a>, <a href="https://www.uma.es/biblioteca-universitaria-uma/info/154333/horarios/" target="_blank" rel="noopener">UMA</a>, Junta y Ministerio de Cultura, y de <a href="https://malaga.chat/bibliotecas-malaga" target="_blank" rel="noopener">malaga.chat</a> y <a href="https://www.aulamagna.com.es/solo-dos-bibliotecas-de-la-uma-abriran-en-navidad-con-reserva-previa/" target="_blank" rel="noopener">Aula Magna</a>. Consultados el 22 de diciembre de 2026.</p></div>
+<div><h2>Antes de ir</h2><p>Los horarios pueden cambiar: si vienes de lejos, llama o mira la web oficial. Esta página no es oficial ni tiene relación con estos centros.</p><p>Sirve hasta el 21 de marzo de 2027. Desde Semana Santa hay otros horarios.</p></div>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const BM='https://bibliotecas.malaga.eu/es/quienes-somos/Horarios/',ED='https://educacion.malaga.eu/salas-de-estudio-la-capsula/';
+const M=[9.5,14],T=[16.5,20.5];
+// semana: domingo a sábado. t = grupo de horario especial
+const sem=(tardes,sab)=>[0,1,2,3,4,5,6].map(d=>d==0?[]:d==6?(sab?[[9,14]]:[]):tardes.includes(d)?[M,T]:[M]);
+const cont=sab=>[[],...Array(5).fill([[9,21]]),sab?[[9,14]]:[]];
+const mu=(id,n,z,dir,tel,s,t='part',nota='')=>({id,n,z,dir,tel,s,t,nota,web:BM});
+const S=[
+mu('cervantes','Biblioteca Miguel de Cervantes','Bailén-Miraflores','Calle Juan Fernández Suria 2','951 926 104',cont(1),'cont'),
+mu('altolaguirre','Biblioteca Manuel Altolaguirre','Cruz de Humilladero','Calle Calatrava 6','951 926 176',cont(1),'cont'),
+mu('espinel','Biblioteca Vicente Espinel','Puerto de la Torre','Calle Escritora Matilde del Nido 1','951 926 187',cont(1),'cont'),
+mu('villa','Biblioteca José Moreno Villa','Churriana','Calle Maestro Vert 21','951 926 177',cont(1),'cont'),
+mu('formica','Biblioteca Mercedes Formica','Málaga Este','Calle La Era 19, El Limonar','951 926 204',cont(0),'cont'),
+mu('guillen','Biblioteca Jorge Guillén','Centro','Calle Eslava 8, El Perchel','951 926 175',sem([1,3])),
+mu('zambrano','Biblioteca María Zambrano','Carretera de Cádiz','Calle Guadalete 6, 1º, Huelin','951 926 107',sem([1,3])),
+mu('robles','Biblioteca Francisco Guillén Robles','Carretera de Cádiz','Plaza Valentín Ortigosa 2, Santa Paula','951 926 174',sem([2,4])),
+mu('escovar','Biblioteca Narciso Díaz de Escovar','Carretera de Cádiz','Calle Niño de Gloria 2, El Torcal','951 926 108',sem([2,4])),
+mu('quevedo','Biblioteca Francisco de Quevedo','Carretera de Cádiz','Plaza de la Luz 1','951 926 173',sem([1,3])),
+mu('prados','Biblioteca Emilio Prados','Málaga Este','Calle Almería 43, El Palo','951 926 102',sem([2,4])),
+mu('canivell','Biblioteca Bernabé Fernández-Canivell','Málaga Este','Calle Practicante Pedro Román 7, Pedregalejo','951 926 110',sem([],1),'part','Llama antes: una fuente dice que abre los sábados y otra que abre todas las tardes de lunes a viernes.'),
+mu('fraud','Biblioteca Alberto Jiménez Fraud','Palma-Palmilla','Calle Doctor Gálvez Moll 15','951 926 105',sem([2,4]),'part','Otra fuente dice que abre todas las tardes.'),
+mu('cuevas','Biblioteca Cristóbal Cuevas','Bailén-Miraflores','Plaza Eduardo Dato, s/n','951 926 184',sem([1,3])),
+mu('rueda','Biblioteca Salvador Rueda','Ciudad Jardín','Avenida Santiago Ramón y Cajal 24','951 926 106',sem([1,3])),
+mu('alonso','Biblioteca Dámaso Alonso','Ciudad Jardín','Calle Alcalde Nicolás Maroto 18','951 926 103',sem([2,4])),
+mu('hinojosa','Biblioteca José María de Hinojosa','Teatinos','Calle Manuel Rivadeneyra 8, Colonia Santa Inés','951 926 178',sem([2,4])),
+mu('borges','Biblioteca Jorge Luis Borges','Campanillas','Calle Ramírez Arcas 2','951 926 109',sem([1,3])),
+mu('estebanez','Biblioteca Serafín Estébanez Calderón','Campanillas','Ronda del Norte 11, Santa Rosalía','951 926 186',sem([2,4])),
+{id:'provincial',n:'Biblioteca Provincial',z:'Carretera de Cádiz',dir:'Avenida de Europa 49',tel:'951 920 530',s:cont(1),t:'prov',web:'https://www.bibliotecasdeandalucia.es/web/biblioteca-del-estado-publica-provincial-de-malaga'},
+{id:'canovas',n:'Biblioteca Cánovas del Castillo',z:'Centro',dir:'Calle Ollerías 34',tel:'952 133 962',s:[[],...Array(5).fill([[9,20]]),[]],t:'canovas',web:'https://www.malaga.es/bibcanovas/1079/localizacion-y-horarios'},
+{id:'garnica',pu:82,n:'Sala de estudio Garnica',z:'Centro',dir:'Avenida Ingeniero José María Garnica 5',tel:'951 926 101',s:[[[9,15]],...Array(5).fill([[9,21]]),[[9,15]]],t:'garnica',web:ED+'capsula-avda.-jose-m-garnica/',info:'82 puestos: 30 se reservan por semana y el resto son de acceso libre hasta llenarse.'},
+{id:'bus',pu:40,n:'Sala de estudio de la Estación de Autobuses',z:'Centro',dir:'Paseo de los Tilos, s/n',tel:'951 926 101',s:Array(7).fill([[8.5,23]]),t:'bus',web:ED+'capsula-estacion-de-autobuses/',info:'40 puestos. No hace falta inscribirse.'},
+{id:'caja',pu:20,n:'Sala de estudio La Caja Blanca',z:'Teatinos',dir:'Avenida Editor Ángel Caffarena 8',tel:'951 926 101',s:[[],...Array(6).fill([[9,14],[16,21]])],t:'sala',web:ED+'capsula-la-caja-blanca/',info:'20 puestos. No hace falta inscribirse.'},
+{id:'chaves',pu:36,n:'Sala de estudio calle Chaves',z:'Centro',dir:'Calle Chaves 5, El Ejido',tel:'951 926 101',s:[[],...Array(5).fill([[16,21]]),[]],t:'sala',web:ED+'capsula-c--chaves-n5/',info:'36 puestos. No hace falta inscribirse. Sin acceso para movilidad reducida.',nota:'Por la mañana llama antes: las webs municipales no coinciden.'},
+{id:'polo',pu:20,n:'Sala nocturna del Polo Digital',z:'Carretera de Cádiz',dir:'Avenida de Sor Teresa Prat 15',tel:'951 926 101',s:Array(7).fill([[21,31]]),t:'polo',web:ED+'capsula-polo-digital/',res:'2099-01-01',info:'20 puestos, desde 18 años. Hay que inscribirse antes de las 13:00 del mismo día, o del viernes para el fin de semana.'},
+{id:'umag',pu:574,n:'Biblioteca General de la UMA',z:'Teatinos',dir:'Campus de Teatinos',tel:'952 132 306',s:[[],...Array(5).fill([[9,20.75]]),[]],t:'umag',web:'https://www.uma.es/biblioteca-universitaria-uma/info/154333/horarios/',res:'2027-02-11',vivo:'https://affluences.com/es/sites/biblioteca-de-la-universidad-de-malaga/reservation',info:'574 puestos. Hasta el 11 de febrero solo entra la comunidad universitaria, con reserva.'},
+{id:'umac',pu:268,n:'Biblioteca de Ciencias de la UMA',z:'Teatinos',dir:'Campus de Teatinos, Facultad de Ciencias',tel:'',s:[[],...Array(5).fill([[9,20.75]]),[]],t:'umac',web:'https://www.uma.es/biblioteca-universitaria-uma/info/154333/horarios/',res:'2027-01-31',vivo:'https://affluences.com/es/sites/biblioteca-de-la-universidad-de-malaga/reservation',info:'268 puestos. Del 2 al 31 de enero solo entra la comunidad universitaria, con reserva.'}];
+const FEST=['2026-12-25','2027-01-01','2027-01-06','2027-03-01'],FIN='2027-03-21',INI='2026-12-22';
+const NAV='Horario de Navidad del año pasado: el de este año aún no estaba en la web municipal.';
+// Devuelve {i:[[abre,cierra]], ojo:texto, nd:sin datos}
+function horario(p,f){const d=new Date(f+'T12:00').getDay(),b=p.s[d],fe=FEST.includes(f),nav=f<='2027-01-06',lab=d>0&&d<6;
+ switch(p.t){
+ case'cont':case'part':
+  if(fe)return{i:[]};
+  if(nav){if(f=='2026-12-24')return{nd:1,i:[],ojo:'No he encontrado el horario del 24 de diciembre. Llama antes.'};
+   if(f<='2026-12-23')return{i:p.t=='cont'?[[9,21]]:[[9,14]],ojo:NAV};
+   if(f=='2026-12-31'||!lab)return{i:[],ojo:NAV};
+   return{i:p.t=='cont'?[[9,14],[15.5,20]]:[[9,14]],ojo:NAV}}
+  return{i:b,ojo:p.nota};
+ case'prov':case'canovas':
+  if(fe||f=='2026-12-24'||f=='2026-12-31')return{i:[]};
+  if(nav&&f>='2026-12-24')return{i:lab?[[9,14]]:[]};
+  return{i:b};
+ case'garnica':
+  if(fe&&f!='2027-03-01')return{i:[]};
+  if(fe||['2026-12-24','2026-12-31','2027-01-05'].includes(f))return{i:[[9,15]]};
+  return{i:b};
+ case'bus':return{i:(fe&&f!='2027-03-01')||f=='2026-12-24'||f=='2026-12-31'?[]:b};
+ case'sala':if(fe)return{i:[]};return{i:b,ojo:[nav&&f>='2026-12-23'?'Puede cambiar en Navidad: llama antes.':'',p.nota||''].join(' ').trim()};
+ case'polo':return{i:b,ojo:fe||(nav&&f>='2026-12-23')?'Puede cerrar algunas noches de Navidad y festivos: confírmalo al reservar.':''};
+ case'umag':case'umac':{
+  if(fe)return{i:[]};
+  if(nav&&f>='2026-12-23'){
+   if(p.t=='umac')return{i:f>='2027-01-02'&&f<='2027-01-04'?[[9,21]]:f=='2027-01-05'?[[9,15]]:[]};
+   if(f=='2026-12-26'||f=='2026-12-27')return{i:[]};
+   return{i:[['2026-12-24','2026-12-31','2027-01-05'].includes(f)?[9,15]:[9,21]]}}
+  if(f<=p.res&&f>'2027-01-06')return{i:[[9,26]]};
+  return{i:b}}
+ }}
+const hh=h=>{h=h%24;const m=Math.round(h%1*60);return Math.floor(h)+':'+String(m).padStart(2,'0')};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function estado(p,f,h){ // las horas de 0 a 7 cuentan como la noche anterior
+ if(h<7){const x=new Date(f+'T12:00');x.setDate(x.getDate()-1);f=iso(x);h+=24}
+ const o=horario(p,f);let r={...o,h,o:4,x:'Cerrado ese día'};
+ if(o.nd)return{...r,o:3,x:'Sin confirmar'};
+ const a=o.i.find(([s,e])=>h>=s&&h<e),n=o.i.find(([s])=>s>h);
+ if(a)return{...r,o:1,q:a[1],x:'Abierto hasta las '+hh(a[1])};
+ if(n)return{...r,o:2,q:-n[0],x:'Cerrado a esa hora. Abre a las '+hh(n[0])};
+ return o.i.length?{...r,o:3.5,x:'Ya ha cerrado'}:r}
+let apuntes=[],almacen=null,msg={};
+// Biblioteca Provincial, 2025: visitas del mes, días y horas que abrió (según su horario)
+const PROV={1:[14557,24,253],2:[14789,23,248],3:[15241,26,277],12:[10169,21,217]};
+const DF=d=>{const f=iso(d);return FEST.includes(f)||!(d.getDay()%6)};
+const cuentas=id=>apuntes.filter(a=>a.s===id&&Number.isInteger(a.g)&&a.g>=0&&a.g<=2000).map(a=>{const d=new Date(a.t),h=d.getHours()+d.getMinutes()/60,dia=new Date(d);if(h<7)dia.setDate(dia.getDate()-1);return{g:a.g,d,h:h<7?h+24:h,finde:DF(dia)}}).filter(a=>!isNaN(a.d));
+const prom=l=>l.reduce((s,x)=>s+x.g,0)/l.length,pct=(p,g)=>p.pu?', '+Math.round(g/p.pu*100)+' % de los puestos':'';
+const per=n=>{n=Math.round(n);return n+(n==1?' persona':' personas')};
+function gente(p,f,h){ // f y h: el momento elegido, con la noche contada en el día anterior
+ const c=cuentas(p.id),dia=new Date(f+'T12:00'),fin=DF(dia),ya=new Date(),out=[];
+ const u=c.filter(a=>ya-a.d>=0&&ya-a.d<=36e5).sort((a,b)=>b.d-a.d)[0];
+ const mismo=c.filter(a=>a.finde==fin),cerca=mismo.filter(a=>Math.abs(a.h-h)<=1);
+ if(u){const m=Math.round((ya-u.d)/6e4);out.push(`<b>Ahora: ${per(u.g)}${pct(p,u.g)}</b><small>Contado ${m<1?'hace un momento':'hace '+m+' min'}.</small>`)}
+ if(cerca.length){const m=prom(cerca);out.push(`<b>Media a esa hora: ${per(m)}${pct(p,m)}</b><small>${fin?'Fin de semana y festivos':'Entre semana'}. Sale de ${cerca.length==1?'1 recuento':cerca.length+' recuentos'}.</small>`)}
+ if(p.id=='provincial'){const x=PROV[+f.slice(5,7)];if(x)out.push(`<b>Media: unas ${Math.round(x[0]/x[1]/5)*5} visitas al día</b><small>Son las de ${dia.toLocaleDateString('es-ES',{month:'long'})} de 2025. Si cada persona se queda 2 horas, habría unas ${Math.round(2*x[0]/x[2]/5)*5} a la vez.</small>`)}
+ if(p.vivo&&f<=p.res)out.push(`<a class="viv" target="_blank" rel="noopener" href="${p.vivo}">Ver puestos libres en directo</a><small>En la web de reservas de la UMA. Elige día y hora: cada resultado es un puesto que se puede reservar.</small>`);
+ let g='';if(mismo.length){const H={};for(const a of mismo)(H[Math.floor(a.h)]??=[]).push(a);const e=Object.entries(H).map(([k,l])=>[+k,prom(l)]),mx=Math.max(p.pu||0,...e.map(x=>x[1]),1);
+  g=`<div class="cols24" role="img" aria-label="Media de personas por hora: ${e.map(x=>x[0]%24+' h, '+Math.round(x[1])).join('; ')}">${e.map(([k,v])=>`<i style="left:${(k-7)/24*100+.4}%;height:${Math.max(4,v/mx*100)}%"></i>`).join('')}</div><small>Personas de media en cada hora${p.pu?'. Arriba del todo serían los '+p.pu+' puestos':''}.</small>`}
+ return(out.join('')||'<small>Aún no hay datos de gente. Si vas, cuenta y apúntalo.</small>')+g}
+const FR=[[7,12,'mañana'],[12,16,'mediodía'],[16,20,'tarde'],[20,31,'noche']],V={1:'tranquilo',2:'a medias',3:'lleno'};
+function resumen(id){const g={};for(const a of apuntes){if(a.s!==id||!V[a.v])continue;const t=new Date(a.t);if(isNaN(t))continue;const h=t.getHours()<7?t.getHours()+24:t.getHours(),k=(t.getDay()%6?'Entre semana':'Fin de semana')+', '+FR.find(x=>h>=x[0]&&h<x[1])[2];(g[k]??=[]).push(+a.v)}
+ return Object.entries(g).map(([k,l])=>{const c=[1,2,3].filter(v=>l.includes(v)).map(v=>V[v]+' '+l.filter(x=>x==v).length+(l.filter(x=>x==v).length==1?' vez':' veces'));return k+': '+c.join(', ')}).join('. ')}
+[...new Set(S.map(p=>p.z))].sort((a,b)=>a.localeCompare(b,'es')).forEach(z=>$('zona').add(new Option(z,z)));
+let filas=[];
+function pinta(){const f=$('dia').value,[a,b]=($('hora').value||'').split(':'),h=+a+b/60;
+ if(!f||isNaN(h)){$('n').textContent='Elige un día y una hora';$('aviso').textContent='';$('lista').innerHTML='';return}
+ if(f>FIN||f<INI){filas=[];$('n').textContent='No tengo horarios comprobados para ese día';$('aviso').textContent='Esta lista cubre del 22 de diciembre de 2026 al 21 de marzo de 2027. Mira las webs oficiales de abajo.';$('lista').innerHTML='';return}
+ filas=S.filter(p=>(!$('zona').value||p.z==$('zona').value)&&!($('libre').checked&&p.res&&f<=p.res)).map(p=>({p,e:estado(p,f,h)})).sort((x,y)=>x.e.o-y.e.o||(y.e.q||0)-(x.e.q||0));
+ {let F=f,h2=h;if(h<7){const x=new Date(f+'T12:00');x.setDate(x.getDate()-1);F=iso(x);h2+=24}sel={f:F,h:h2}}
+ const k=filas.filter(x=>x.e.o==1).length,d=new Date(f+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+ $('n').textContent=(k?k+(k==1?' sitio abierto':' sitios abiertos'):'Nada abierto')+' el '+d+' a las '+hh(h);
+ $('aviso').textContent=f<='2027-01-06'?'Es Navidad y hay horarios especiales. Lee los avisos en rojo.':'';
+ const X=t=>Math.max(0,Math.min(100,(t-7)/24*100));
+ $('lista').innerHTML=filas.map(({p,e})=>`<li><div><h3>${esc(p.n)}</h3><p class="est ${e.o==1?'si':'no'}">${e.x}</p><p class="d">${esc(p.dir)}${p.tel?' · '+p.tel:''}</p>${p.info?`<p class="d">${esc(p.info)}</p>`:''}${e.ojo?`<p class="ojo">${esc(e.ojo)}</p>`:''}
+<div class="go"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+', '+p.dir+', Málaga')}">Cómo llegar</a><a target="_blank" rel="noopener" href="${p.web}">Web oficial</a></div></div>
+<div><div class="barra" role="img" aria-label="Horario: ${e.i.map(x=>hh(x[0])+' a '+hh(x[1])).join(' y ')||(e.nd?'sin confirmar':'cerrado')}">${e.i.map(x=>`<i style="left:${X(x[0])}%;width:${X(x[1])-X(x[0])}%"></i>`).join('')}<b style="left:${X(e.h)}%"></b></div><div class="ejes" aria-hidden="true"><span>7 h</span><span>13 h</span><span>19 h</span><span>1 h</span><span>7 h</span></div>
+<div class="gente" data-g="${p.id}"></div><div class="ap" data-s="${p.id}"><form data-c="${p.id}"><label for="g-${p.id}">Ahora hay</label><input id="g-${p.id}" type="number" min="0" max="2000" step="1" inputmode="numeric" required aria-label="Personas que hay ahora"><span>personas</span><button>Apuntar</button></form></div><div class="ap" data-s="${p.id}"><span>O sin contar</span><button type="button" data-v="1">Tranquilo</button><button type="button" data-v="2">A medias</button><button type="button" data-v="3">Lleno</button></div><p class="res" data-r="${p.id}" role="status"></p></div></li>`).join('');
+ notas()}
+let sel={};
+function notas(){document.querySelectorAll('[data-g]').forEach(x=>{const p=S.find(q=>q.id==x.dataset.g);if(p&&sel.f)x.innerHTML=gente(p,sel.f,sel.h)});
+ document.querySelectorAll('[data-r]').forEach(x=>{const id=x.dataset.r;x.textContent=[msg[id]||'',resumen(id)].filter(Boolean).join(' ');if(msg[id]=='Apuntado.'){const b=document.createElement('button');b.type='button';b.textContent='Deshacer';b.dataset.u=id;b.style.cssText='border:0;background:none;color:var(--bar);text-decoration:underline;min-height:44px;cursor:pointer';x.append(' ',b)}})}
+// Guardado: base de la página si existe; si no, este navegador
+const K='estudiar-malaga-v1';
+const local={ls(){try{return JSON.parse(localStorage.getItem(K))||[]}catch{return[]}},w(l){localStorage.setItem(K,JSON.stringify(l))},
+ async add(o){const id='l'+Date.now();this.w([...this.ls(),{...o,id}]);apuntes=this.ls();return id},async del(id){this.w(this.ls().filter(x=>x.id!=id));apuntes=this.ls()}};
+const listo=(async()=>{let db=null;try{db=await Promise.race([window.claude?.use?.('db')??null,new Promise(r=>setTimeout(()=>r(null),9000))])}catch{}
+ if(db){const c=db.collection('apuntes');almacen={async add(o){const r=c.doc();await r.set(o);return r.id},async del(id){await c.doc(id).delete()}};
+  $('guarda').textContent='Tus apuntes se guardan en esta página y los ve quien pueda abrirla con su cuenta. No se guarda tu nombre.';
+  setInterval(notas,6e4);c.onSnapshot(s=>{apuntes=s.docs.map(d=>({...d.data(),id:d.id}));notas()},()=>{$('guarda').textContent='Ahora mismo no se pueden leer los apuntes guardados. Vuelve a abrir la página más tarde.'})}
+ else{almacen=local;apuntes=local.ls();$('guarda').textContent='Tus apuntes se guardan solo en este navegador.';notas()}})();
+const ult={};
+$('lista').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.u){const id=b.dataset.u;b.disabled=true;try{await almacen.del(ult[id]);msg[id]='Borrado.'}catch{msg[id]='No se ha podido borrar.'}notas();return}
+ const s=b.parentElement.dataset.s;if(!s||!b.dataset.v)return;apunta(s,{v:+b.dataset.v})});
+$('lista').addEventListener('submit',ev=>{ev.preventDefault();const s=ev.target.dataset.c,i=$('g-'+s),g=Number(i.value);if(!Number.isInteger(g)||g<0||g>2000)return;i.value='';apunta(s,{g})});
+async function apunta(s,dato){const t=new Date();msg[s]='Guardando…';notas();await listo;
+ try{ult[s]=await almacen.add({s,...dato,t:iso(t)+'T'+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')});msg[s]='Apuntado.'}catch{msg[s]='No se ha podido guardar con tu acceso a esta página.'}notas()}
+function ahora(){const d=new Date();$('dia').value=iso(d);$('hora').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');pinta()}
+$('f').addEventListener('submit',e=>e.preventDefault());$('f').addEventListener('input',pinta);$('ya').onclick=ahora;
+const empieza=d=>{ahora();if(d?.f)for(const[k,v]of Object.entries(d.f))typeof v=='boolean'?$(k).checked=v:$(k).value=v;pinta()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({f:{zona:$('zona').value,libre:$('libre').checked,...(tocado?{dia:$('dia').value,hora:$('hora').value}:{})}}));
+let tocado=false;$('dia').addEventListener('input',()=>tocado=true);$('hora').addEventListener('input',()=>tocado=true);
+hot?.ready?hot.ready(empieza):empieza(hot?.data);
+addEventListener('claude:export',e=>e.detail.setRows('#lista',filas.map(({p,e:x})=>({Sitio:p.n,Estado:x.x,Gente:(document.querySelector(`[data-g="${p.id}"]`)?.innerText||'').replace(/\s+/g,' '),Horario:x.i.map(q=>hh(q[0])+'-'+hh(q[1])).join(' y '),Dirección:p.dir,Teléfono:p.tel,Aviso:x.ojo||'',Web:p.web}))));
+}
+</script></body></html>
